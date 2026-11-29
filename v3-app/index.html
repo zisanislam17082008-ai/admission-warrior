@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Admission Warrior V3 - HSC and University Admission Preparation Platform">
+  <title>Admission Warrior V3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">AW</span>
+      <span>Admission <b>Warrior</b><small>VERSION 3.0</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <nav id="navigation">
+      <a href="#dashboard">হোম</a>
+      <a href="#create">প্রশ্ন তৈরি</a>
+      <a href="#bank">প্রশ্নব্যাংক</a>
+      <a href="#mock">মডেল টেস্ট</a>
+    </nav>
+    <span class="version">V3</span>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="dashboard">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR ADMISSION JOURNEY STARTS HERE</span>
+        <h1>স্বপ্ন পূরণের পথে<br><span>তুমিই Warrior!</span></h1>
+        <p>HSC ও বিশ্ববিদ্যালয় ভর্তি প্রস্তুতির জন্য নিজের প্রশ্ন তৈরি করো, অনুশীলন করো এবং নিজের অগ্রগতি দেখো।</p>
+        <a href="#create" class="primary-btn">প্রস্তুতি শুরু করো →</a>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-logo">AW<span>+</span></div>
+        <div class="floating-card">🎯 Target: Admission</div>
+        <div class="floating-card second">📚 Keep Learning</div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>📚</span>
+        <p>মোট প্রশ্ন</p>
+        <h2 id="totalQuestions">0</h2>
+      </article>
+      <article class="stat-card">
+        <span>📝</span>
+        <p>মোট পরীক্ষা</p>
+        <h2 id="totalTests">0</h2>
+      </article>
+      <article class="stat-card">
+        <span>⭐</span>
+        <p>সর্বোচ্চ স্কোর</p>
+        <h2 id="bestScore">0%</h2>
+      </article>
+      <article class="stat-card">
+        <span>🎓</span>
+        <p>লক্ষ্য</p>
+        <h2>Admission</h2>
+      </article>
+    </section>
+
+    <section class="section" id="create">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">QUESTION BUILDER</span>
+          <h2>নিজের প্রশ্ন তৈরি করো</h2>
+          <p>বিষয়, অধ্যায় ও প্রশ্নের ধরন নির্বাচন করে প্রশ্ন সংরক্ষণ করো।</p>
+        </div>
+      </div>
+
+      <form id="questionForm" class="panel">
+        <div class="form-grid">
+          <label>পরীক্ষার লক্ষ্য
+            <select id="target">
+              <option>HSC</option>
+              <option>ঢাকা বিশ্ববিদ্যালয়</option>
+              <option>রাজশাহী বিশ্ববিদ্যালয়</option>
+              <option>জাহাঙ্গীরনগর বিশ্ববিদ্যালয়</option>
+              <option>চট্টগ্রাম বিশ্ববিদ্যালয়</option>
+              <option>GST গুচ্ছ</option>
+              <option>Engineering</option>
+              <option>Medical</option>
+            </select>
+          </label>
+
+          <label>বিষয়
+            <select id="subject">
+              <option>পদার্থবিজ্ঞান</option>
+              <option>রসায়ন</option>
+              <option>জীববিজ্ঞান</option>
+              <option>উচ্চতর গণিত</option>
+              <option>বাংলা</option>
+              <option>ইংরেজি</option>
+              <option>ICT</option>
+              <option>সাধারণ জ্ঞান</option>
+            </select>
+          </label>
+
+          <label>প্রশ্নের ধরন
+            <select id="questionType">
+              <option value="MCQ">MCQ</option>
+              <option value="Short">সংক্ষিপ্ত প্রশ্ন</option>
+              <option value="Written">সৃজনশীল / লিখিত</option>
+            </select>
+          </label>
+
+          <label>কঠিনতার মাত্রা
+            <select id="difficulty">
+              <option>সহজ</option>
+              <option selected>মধ্যম</option>
+              <option>কঠিন</option>
+            </select>
+          </label>
+
+          <label class="full-width">অধ্যায় / Topic
+            <input id="chapter" type="text" placeholder="যেমন: ভেক্টর, পর্যায় সারণি..." required>
+          </label>
+
+          <label class="full-width">প্রশ্ন
+            <textarea id="questionText" rows="3" placeholder="এখানে প্রশ্ন লিখো..." required></textarea>
+          </label>
+        </div>
+
+        <div id="mcqFields">
+          <h3>MCQ অপশন</h3>
+          <div class="form-grid">
+            <label>Option A<input id="optionA" type="text" placeholder="প্রথম অপশন"></label>
+            <label>Option B<input id="optionB" type="text" placeholder="দ্বিতীয় অপশন"></label>
+            <label>Option C<input id="optionC" type="text" placeholder="তৃতীয় অপশন"></label>
+            <label>Option D<input id="optionD" type="text" placeholder="চতুর্থ অপশন"></label>
+            <label class="full-width">সঠিক উত্তর
+              <select id="correctAnswer">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <label class="full-width">ব্যাখ্যা / সমাধান (ঐচ্ছিক)
+          <textarea id="explanation" rows="2" placeholder="উত্তরের ব্যাখ্যা লিখো..."></textarea>
+        </label>
+
+        <button class="primary-btn" type="submit">＋ প্রশ্ন সংরক্ষণ করো</button>
+      </form>
+    </section>
+
+    <section class="section" id="bank">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR PERSONAL LIBRARY</span>
+          <h2>প্রশ্নব্যাংক</h2>
+          <p>তোমার সংরক্ষিত প্রশ্ন খুঁজে বের করো ও অনুশীলন করো।</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="filter-row">
+          <input id="searchInput" type="search" placeholder="প্রশ্ন বা অধ্যায় খুঁজো...">
+          <select id="filterSubject">
+            <option value="">সব বিষয়</option>
+            <option>পদার্থবিজ্ঞান</option>
+            <option>রসায়ন</option>
+            <option>জীববিজ্ঞান</option>
+            <option>উচ্চতর গণিত</option>
+            <option>বাংলা</option>
+            <option>ইংরেজি</option>
+            <option>ICT</option>
+            <option>সাধারণ জ্ঞান</option>
+          </select>
+          <select id="filterType">
+            <option value="">সব ধরন</option>
+            <option value="MCQ">MCQ</option>
+            <option value="Short">সংক্ষিপ্ত</option>
+            <option value="Written">লিখিত</option>
+          </select>
+        </div>
+        <div id="questionList" class="question-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="mock">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PRACTICE ARENA</span>
+          <h2>MCQ মডেল টেস্ট</h2>
+          <p>তোমার সংরক্ষিত MCQ থেকে অনুশীলন পরীক্ষা দাও।</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div id="testSetup">
+          <label>প্রশ্ন সংখ্যা
+            <select id="testCount">
+              <option value="5">৫টি প্রশ্ন</option>
+              <option value="10" selected>১০টি প্রশ্ন</option>
+              <option value="20">২০টি প্রশ্ন</option>
+              <option value="30">৩০টি প্রশ্ন</option>
+            </select>
+          </label>
+          <label>সময় (মিনিট)
+            <select id="testDuration">
+              <option value="5">৫ মিনিট</option>
+              <option value="10" selected>১০ মিনিট</option>
+              <option value="20">২০ মিনিট</option>
+              <option value="30">৩০ মিনিট</option>
+            </select>
+          </label>
+          <p class="muted">মডেল টেস্ট দিতে প্রশ্নব্যাংকে অন্তত একটি MCQ থাকতে হবে।</p>
+          <button id="startTest" class="primary-btn">পরীক্ষা শুরু করো →</button>
+        </div>
+
+        <div id="testArea" hidden>
+          <div class="test-top">
+            <span id="questionProgress">প্রশ্ন ১</span>
+            <span id="timer">10:00</span>
+          </div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <div id="testQuestion"></div>
+          <div class="test-actions">
+            <button id="prevQuestion" class="secondary-btn">← আগের</button>
+            <button id="nextQuestion" class="primary-btn">পরের →</button>
+            <button id="submitTest" class="danger-btn">পরীক্ষা শেষ</button>
+          </div>
+        </div>
+
+        <div id="testResult" hidden></div>
+      </div>
+
+      <div class="panel history-panel">
+        <h3>পরীক্ষার ইতিহাস</h3>
+        <div id="testHistory"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DATA MANAGEMENT</span>
+          <h2>তোমার ডেটা</h2>
+          <p>প্রশ্নের ব্যাকআপ রাখো এবং প্রয়োজনে ফিরিয়ে আনো।</p>
+        </div>
+      </div>
+      <div class="panel backup-actions">
+        <button id="exportData" class="secondary-btn">⬇ JSON Backup</button>
+        <label class="secondary-btn file-label">⬆ Backup Import
+          <input id="importData" type="file" accept=".json,application/json" hidden>
+        </label>
+        <button id="printQuestions" class="secondary-btn">🖨 প্রশ্ন প্রিন্ট / PDF</button>
+      </div>
+      <p class="muted small">তথ্য এই Browser-এর Local Storage-এ সংরক্ষিত থাকে। অন্য ডিভাইসে নিতে JSON Backup ব্যবহার করো।</p>
+    </section>
+
+    <footer>
+      <div class="brand footer-brand"><span class="brand-icon">AW</span> Admission <b>Warrior</b></div>
+      <p>Build your knowledge. Conquer your goals.</p>
+      <small>Admission Warrior V3 · Made for Bangladeshi Students</small>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
